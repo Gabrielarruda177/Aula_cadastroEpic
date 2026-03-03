@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Criar Conta - Epic Games</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Nunito:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --epic-black: #0a0a0a;
+            --epic-dark: #111214;
+            --epic-surface: #1a1c20;
+            --epic-border: #2a2d33;
+            --epic-blue: #0074e4;
+            --epic-blue-hover: #0086ff;
+            --epic-blue-glow: rgba(0, 116, 228, 0.25);
+            --epic-white: #ffffff;
+            --epic-gray: #8f9197;
+            --epic-gray-light: #c8cad0;
+            --epic-success: #00c853;
+            --radius: 6px;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background-color: var(--epic-black);
+            color: var(--epic-white);
+            font-family: 'Nunito', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+        }
+
+        /* Animated background grid */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(0,116,228,0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0,116,228,0.04) 1px, transparent 1px);
+            background-size: 40px 40px;
+            animation: gridScroll 20s linear infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            bottom: -200px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 800px;
+            height: 400px;
+            background: radial-gradient(ellipse, rgba(0,116,228,0.12) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes gridScroll {
+            0% { background-position: 0 0; }
+            100% { background-position: 40px 40px; }
+        }
+
+        .page-wrapper {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 460px;
+            padding: 24px 16px 40px;
+            animation: fadeInUp 0.5s ease both;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Logo */
+        .logo-area {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 32px;
+        }
+
+        .logo-icon {
+            width: 52px;
+            height: 52px;
+            margin-bottom: 14px;
+            filter: drop-shadow(0 0 12px rgba(0,116,228,0.5));
+        }
+
+        .logo-area h1 {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 26px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--epic-white);
+        }
+
+        .logo-area p {
+            font-size: 13px;
+            color: var(--epic-gray);
+            margin-top: 8px;
+            line-height: 1.6;
+            text-align: center;
+            max-width: 340px;
+        }
+
+        /* Card */
+        .card {
+            background: var(--epic-surface);
+            border: 1px solid var(--epic-border);
+            border-radius: 10px;
+            padding: 32px 28px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.04) inset;
+        }
+
+        /* Fields */
+        .field {
+            margin-bottom: 18px;
+            animation: fadeInUp 0.5s ease both;
+        }
+
+        .field:nth-child(1) { animation-delay: 0.05s; }
+        .field:nth-child(2) { animation-delay: 0.1s; }
+        .field:nth-child(3) { animation-delay: 0.15s; }
+        .field:nth-child(4) { animation-delay: 0.2s; }
+        .field:nth-child(5) { animation-delay: 0.25s; }
+        .field:nth-child(6) { animation-delay: 0.3s; }
+
+        .field label {
+            display: block;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--epic-gray);
+            margin-bottom: 7px;
+        }
+
+        .field input,
+        .field select {
+            width: 100%;
+            padding: 12px 14px;
+            background: var(--epic-dark);
+            border: 1.5px solid var(--epic-border);
+            border-radius: var(--radius);
+            color: var(--epic-white);
+            font-family: 'Nunito', sans-serif;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+            -webkit-appearance: none;
+        }
+
+        .field input::placeholder { color: #444750; }
+
+        .field input:focus,
+        .field select:focus {
+            border-color: var(--epic-blue);
+            background: #12151a;
+            box-shadow: 0 0 0 3px var(--epic-blue-glow);
+        }
+
+        .field select {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%238f9197' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 14px center;
+            cursor: pointer;
+            color: var(--epic-gray-light);
+        }
+
+        .field select option { background: #1a1c20; }
+
+        /* Row layout */
+        .field-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        /* Password wrapper */
+        .password-wrapper {
+            position: relative;
+        }
+
+        .password-wrapper input { padding-right: 44px; }
+
+        .toggle-pwd {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--epic-gray);
+            padding: 4px;
+            display: flex;
+            align-items: center;
+            transition: color 0.2s;
+        }
+
+        .toggle-pwd:hover { color: var(--epic-blue); }
+
+        /* Separator */
+        .sep {
+            height: 1px;
+            background: var(--epic-border);
+            margin: 22px 0;
+        }
+
+        /* Checkboxes */
+        .checks { display: flex; flex-direction: column; gap: 12px; margin-bottom: 22px; }
+
+        .check-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .check-row input[type="checkbox"] { display: none; }
+
+        .check-box {
+            width: 18px;
+            height: 18px;
+            border: 1.5px solid var(--epic-border);
+            border-radius: 4px;
+            flex-shrink: 0;
+            margin-top: 1px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--epic-dark);
+            transition: all 0.2s;
+        }
+
+        .check-row input:checked + .check-box {
+            background: var(--epic-blue);
+            border-color: var(--epic-blue);
+        }
+
+        .check-row input:checked + .check-box::after {
+            content: '';
+            width: 5px;
+            height: 9px;
+            border-right: 2px solid #fff;
+            border-bottom: 2px solid #fff;
+            transform: rotate(45deg) translateY(-1px);
+        }
+
+        .check-text {
+            font-size: 12.5px;
+            color: var(--epic-gray);
+            line-height: 1.5;
+        }
+
+        .check-text a { color: var(--epic-blue); text-decoration: none; }
+        .check-text a:hover { text-decoration: underline; }
+
+        /* Submit button */
+        .btn-submit {
+            width: 100%;
+            padding: 14px;
+            background: var(--epic-blue);
+            color: #fff;
+            border: none;
+            border-radius: var(--radius);
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: background 0.2s, box-shadow 0.2s, transform 0.15s;
+            box-shadow: 0 4px 20px rgba(0,116,228,0.35);
+            text-decoration: none;
+            display: block;
+            text-align: center;
+        }
+
+        .btn-submit:hover {
+            background: var(--epic-blue-hover);
+            box-shadow: 0 6px 28px rgba(0,116,228,0.5);
+            transform: translateY(-1px);
+        }
+
+        .btn-submit:active { transform: translateY(0); }
+
+        .login-link {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 13px;
+            color: var(--epic-gray);
+        }
+
+        .login-link a {
+            color: var(--epic-blue);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .login-link a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+
+<div class="page-wrapper">
+
+    <div class="logo-area">
+        <!-- Epic logo SVG inline (fallback se img não carregar) -->
+        <img src="../Aula7/img/epic.png" alt="Epic Games" class="logo-icon"
+             onerror="this.outerHTML='<svg class=\'logo-icon\' viewBox=\'0 0 52 52\' fill=\'none\' xmlns=\'http://www.w3.org/2000/svg\'><rect width=\'52\' height=\'52\' rx=\'4\' fill=\'%230074e4\'/><text x=\'50%\' y=\'54%\' dominant-baseline=\'middle\' text-anchor=\'middle\' font-family=\'Rajdhani\' font-weight=\'700\' font-size=\'22\' fill=\'white\'>E</text></svg>'">
+        <h1>Criar Conta</h1>
+        <p>Insira seus dados para começar. Sua experiência na Epic Games começa aqui.</p>
+    </div>
+
+    <div class="card">
+        <form action="Conta.criada.html" method="GET">
+
+            <div class="field">
+                <label for="pais">País / Região</label>
+                <select name="pais" id="pais">
+                    <option value="Argentina">Argentina</option>
+                    <option value="Bolívia">Bolívia</option>
+                    <option value="Brasil" selected>Brasil</option>
+                    <option value="Chile">Chile</option>
+                    <option value="Colômbia">Colômbia</option>
+                    <option value="Equador">Equador</option>
+                    <option value="Guiana">Guiana</option>
+                    <option value="Guiana Francesa">Guiana Francesa</option>
+                    <option value="Paraguai">Paraguai</option>
+                    <option value="Peru">Peru</option>
+                    <option value="Suriname">Suriname</option>
+                    <option value="Uruguai">Uruguai</option>
+                    <option value="Venezuela">Venezuela</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="email">Endereço de e-mail</label>
+                <input type="email" name="email" id="email" placeholder="seuemail@exemplo.com">
+            </div>
+
+            <div class="field-row">
+                <div class="field">
+                    <label for="nome">Nome</label>
+                    <input type="text" name="nome" id="nome" placeholder="Seu nome">
+                </div>
+                <div class="field">
+                    <label for="sobrenome">Sobrenome</label>
+                    <input type="text" name="sobrenome" id="sobrenome" placeholder="Sobrenome">
+                </div>
+            </div>
+
+            <div class="field">
+                <label for="nome-exibicao">Nome de exibição</label>
+                <input type="text" name="nome_exibicao" id="nome-exibicao" placeholder="Como você quer aparecer">
+            </div>
+
+            <div class="field">
+                <label for="senha">Senha</label>
+                <div class="password-wrapper">
+                    <input type="password" name="senha" id="senha" placeholder="Mínimo 8 caracteres">
+                    <button type="button" class="toggle-pwd" onclick="togglePwd()" aria-label="Mostrar senha">
+                        <svg id="eye-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                            <circle cx="12" cy="12" r="3"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="sep"></div>
+
+            <div class="checks">
+                <label class="check-row">
+                    <input type="checkbox" name="noticias" id="noticias">
+                    <span class="check-box"></span>
+                    <span class="check-text">Enviem-me notícias, pesquisas e ofertas especiais da Epic Games</span>
+                </label>
+                <label class="check-row">
+                    <input type="checkbox" name="termos" id="termos" required>
+                    <span class="check-box"></span>
+                    <span class="check-text">Eu li e concordo com os <a href="#">Termos de Serviço</a> e a <a href="#">Política de Privacidade</a></span>
+                </label>
+            </div>
+
+            <button type="submit" class="btn-submit">Criar conta</button>
+
+        </form>
+
+        <p class="login-link">Já tem uma conta? <a href="#">Entrar</a></p>
+    </div>
+
+</div>
+
+<script>
+function togglePwd() {
+    const input = document.getElementById('senha');
+    const icon = document.getElementById('eye-icon');
+    if (input.type === 'password') {
+        input.type = 'text';
+        icon.innerHTML = '<path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/>';
+    } else {
+        input.type = 'password';
+        icon.innerHTML = '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>';
+    }
+}
+</script>
+
+</body>
+</html>

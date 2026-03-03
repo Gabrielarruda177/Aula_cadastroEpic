@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conta Criada — Epic Games</title>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Nunito:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --epic-black: #0a0a0a;
+            --epic-surface: #1a1c20;
+            --epic-border: #2a2d33;
+            --epic-blue: #0074e4;
+            --epic-gray: #8f9197;
+            --epic-success: #00c853;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background: var(--epic-black);
+            color: #fff;
+            font-family: 'Nunito', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(0,116,228,0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0,116,228,0.04) 1px, transparent 1px);
+            background-size: 40px 40px;
+            animation: gridScroll 20s linear infinite;
+            pointer-events: none;
+        }
+        @keyframes gridScroll {
+            0% { background-position: 0 0; }
+            100% { background-position: 40px 40px; }
+        }
+        .particles { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            background: var(--epic-success);
+            opacity: 0;
+            animation: rise linear both;
+        }
+        @keyframes rise {
+            0%   { transform: translateY(0) scale(0); opacity: 0.8; }
+            100% { transform: translateY(-80vh) scale(0.2); opacity: 0; }
+        }
+        .page-wrapper {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 24px 20px;
+            max-width: 500px;
+            width: 100%;
+            animation: fadeInUp 0.6s ease both;
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(24px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        .success-ring {
+            width: 88px; height: 88px;
+            border-radius: 50%;
+            background: rgba(0,200,83,0.08);
+            border: 2px solid var(--epic-success);
+            display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 26px;
+            box-shadow: 0 0 0 10px rgba(0,200,83,0.06), 0 0 40px rgba(0,200,83,0.2);
+            animation: pulse 2.5s ease infinite;
+        }
+        @keyframes pulse {
+            0%,100% { box-shadow: 0 0 0 10px rgba(0,200,83,0.06), 0 0 40px rgba(0,200,83,0.2); }
+            50%      { box-shadow: 0 0 0 18px rgba(0,200,83,0.03), 0 0 60px rgba(0,200,83,0.35); }
+        }
+        .success-ring svg { animation: pop 0.5s 0.3s ease both; }
+        @keyframes pop {
+            from { opacity: 0; transform: scale(0.4); }
+            to   { opacity: 1; transform: scale(1); }
+        }
+        .badge {
+            display: inline-block;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 11px; font-weight: 700;
+            letter-spacing: 0.15em; text-transform: uppercase;
+            color: var(--epic-success);
+            background: rgba(0,200,83,0.1);
+            border: 1px solid rgba(0,200,83,0.25);
+            padding: 4px 14px; border-radius: 99px;
+            margin-bottom: 16px;
+        }
+        h1 {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 36px; font-weight: 700;
+            letter-spacing: 0.05em; line-height: 1.15;
+            margin-bottom: 12px;
+        }
+        h1 span { color: var(--epic-success); }
+        p.desc {
+            font-size: 15px; color: var(--epic-gray);
+            line-height: 1.7; max-width: 380px;
+            margin: 0 auto 30px;
+        }
+        .card {
+            background: var(--epic-surface);
+            border: 1px solid var(--epic-border);
+            border-radius: 10px;
+            padding: 22px 24px; margin-bottom: 24px;
+            text-align: left;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+        }
+        .card-title {
+            font-size: 11px; font-weight: 600;
+            letter-spacing: 0.1em; text-transform: uppercase;
+            color: var(--epic-gray); margin-bottom: 14px;
+        }
+        .info-row {
+            display: flex; align-items: center; gap: 12px;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--epic-border);
+        }
+        .info-row:last-child { border-bottom: none; }
+        .info-icon {
+            width: 34px; height: 34px; border-radius: 8px;
+            background: rgba(0,116,228,0.1);
+            border: 1px solid rgba(0,116,228,0.2);
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0;
+        }
+        .info-text { font-size: 13px; color: #c8cad0; line-height: 1.5; }
+        .info-text strong { color: #fff; font-weight: 600; }
+        .actions { display: flex; flex-direction: column; gap: 10px; }
+        .btn-primary {
+            display: block; width: 100%; padding: 14px;
+            background: var(--epic-blue); color: #fff;
+            border: none; border-radius: 6px;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 16px; font-weight: 700;
+            letter-spacing: 0.1em; text-transform: uppercase;
+            cursor: pointer; text-decoration: none; text-align: center;
+            transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+            box-shadow: 0 4px 20px rgba(0,116,228,0.35);
+        }
+        .btn-primary:hover { background: #0086ff; transform: translateY(-1px); box-shadow: 0 6px 28px rgba(0,116,228,0.5); }
+        .btn-secondary {
+            display: block; width: 100%; padding: 12px;
+            background: transparent; color: var(--epic-gray);
+            border: 1px solid var(--epic-border); border-radius: 6px;
+            font-family: 'Nunito', sans-serif; font-size: 14px;
+            cursor: pointer; text-decoration: none; text-align: center;
+            transition: border-color 0.2s, color 0.2s;
+        }
+        .btn-secondary:hover { border-color: var(--epic-blue); color: #fff; }
+    </style>
+</head>
+<body>
+
+<div class="particles" id="particles"></div>
+
+<div class="page-wrapper">
+    <div class="success-ring">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#00c853" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"/>
+        </svg>
+    </div>
+
+    <div class="badge">✓ Conta Verificada</div>
+    <h1>Bem-vindo à<br><span>Epic Games</span></h1>
+    <p class="desc">Sua conta foi criada com sucesso. Acesse a loja, baixe jogos gratuitos e muito mais.</p>
+
+    <div class="card">
+        <div class="card-title">Próximos passos</div>
+        <div class="info-row">
+            <div class="info-icon">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0074e4" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <div class="info-text"><strong>Verifique seu e-mail</strong><br>Clique no link enviado para ativar sua conta.</div>
+        </div>
+        <div class="info-row">
+            <div class="info-icon">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0074e4" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            </div>
+            <div class="info-text"><strong>Baixe o Launcher</strong><br>Instale o Epic Games Launcher para acessar seus jogos.</div>
+        </div>
+        <div class="info-row">
+            <div class="info-icon">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0074e4" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+            </div>
+            <div class="info-text"><strong>Complete seu perfil</strong><br>Adicione foto e personalize sua conta.</div>
+        </div>
+    </div>
+
+    <div class="actions">
+        <a href="https://www.epicgames.com/site/pt-BR/home" target="_blank" class="btn-primary">Ir para a Epic Games →</a>
+        <a href="criar-conta.html" class="btn-secondary">Voltar</a>
+    </div>
+</div>
+
+<script>
+const c = document.getElementById('particles');
+for (let i = 0; i < 28; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.style.cssText = `left:${Math.random()*100}vw;bottom:-10px;width:${Math.random()*4+2}px;height:${Math.random()*4+2}px;animation-duration:${Math.random()*3+2}s;animation-delay:${Math.random()*2}s;`;
+    c.appendChild(p);
+}
+</script>
+</body>
+</html>
